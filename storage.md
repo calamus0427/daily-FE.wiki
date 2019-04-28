@@ -1,6 +1,14 @@
 # 存储
+### [基础](#基础)
+#### [cookies](#cookie)
+#### [localStorage](#localStorage)
+#### [sessionStorage](#sessionStorage)
+#### [indexDb](#indexDb)
+#### [localStorage，sessionStorage、cookie和indexDB的区别](localstoragesessionstoragecookie和indexdb的区别)
+
 
 ### 基础
+
 #### cookie
 ##### 应用场景
 Cookie 的本职工作并非本地存储，而是“维持状态”
@@ -17,6 +25,7 @@ Cookie 的本职工作并非本地存储，而是“维持状态”
     - 由于在HTTP请求中的Cookie是明文传递的，所以安全性成问题，除非用HTTPS。
 
 
+
 #### localStorage
 ##### 特点
 - 保存的数据长期存在，下一次访问该网站的时候，网页可以直接读取以前保存的数据。
@@ -30,6 +39,8 @@ HTML5 专门为浏览器存储而提供的数据存储机制，不与服务端�
     - 存储容量限制，大部分浏览器应该最多5M。
     - 仅支持字符串，如果是存对象还需要将使用JSON.stringify和JSON.parse方法互相转换，有些啰嗦。
     - 读取都是同步的。大多数情况下，还挺好使的。但，如果存储数据比较大，例如一张重要图片base64格式存储了，再读可能会有可感知的延迟时间。
+
+
 
 #### sessionStorage
 保存的数据用于浏览器的一次会话，当会话结束（通常是该窗口关闭），数据被清空；sessionStorage 特别的一点在于，即便是相同域名下的两个页面，只要它们不在同一个浏览器窗口中打开，那么它们的 sessionStorage 内容便无法共享；localStorage 在所有同源窗口中都是共享的；cookie也是在所有同源窗口中都是共享的。除了保存期限的长短不同，SessionStorage的属性和方法与LocalStorage完全一样。
@@ -66,6 +77,7 @@ IndexedDB 用于客户端存储大量结构化数据
     - 兼容性问题，只有ie11以上，根据业务场景慎重考虑需求。
     - 同源策略，部分浏览器如Safari手机版隐私模式在访问IndexedDB时，可能会出现由于没有权限而导致的异常（LocalStorage也会），需要进行异常处理。
     - API类似SQL比较复杂，操作大量数据的时候，可能存在性能上的消耗。用户在清除浏览器缓存时，可能会清除IndexedDB中相关的数据。
+
 
 
 
