@@ -1,0 +1,1 @@
+Copyright &copy; 2015-2019 <a href="//www.calamus.xyz">Calamus</a>
