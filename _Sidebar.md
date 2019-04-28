@@ -7,6 +7,7 @@
 * [Object常用方法](https://github.com/calamus0427/daily-FE/wiki/object)
 * [promise](https://github.com/calamus0427/daily-FE/wiki/Promise)
 
+### [ES6](https://github.com/calamus0427/daily-FE/wiki/es6)
 ### [缓存](https://github.com/calamus0427/daily-FE/wiki/storage)
 ### [vue](https://github.com/calamus0427/daily-FE/wiki/vue)
 ### [移动端](https://github.com/calamus0427/daily-FE/wiki/mobile)
@@ -17,4 +18,5 @@
 * [webpack](https://github.com/calamus0427/daily-FE/wiki/modules#webpack)
 ### [前沿技术](https://github.com/calamus0427/daily-FE/wiki/new)
 * [pwa](https://github.com/calamus0427/daily-FE/wiki/new#pwa)
+### [安全性](https://github.com/calamus0427/daily-FE/wiki/safe)
 ### [资源汇总](https://github.com/calamus0427/daily-FE/wiki/awesome)
