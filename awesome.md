@@ -1,4 +1,4 @@
-[主站](httsp://www.calamus.xyz)
+[主站](https://www.calamus.xyz)
 
 # 常用网站：
 
