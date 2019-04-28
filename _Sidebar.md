@@ -1,4 +1,4 @@
-### [Home](https://github.com/calamus0427/daily-FE/wiki/html)
+
 ### [html](https://github.com/calamus0427/daily-FE/wiki/html)
 
 ### [css](https://github.com/calamus0427/daily-FE/wiki/css)
