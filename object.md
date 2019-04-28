@@ -1,8 +1,8 @@
 ## object常用方法
-1. [Object.assign(target, sources)](#Object.assign())
-2. [Object.entries()](#Object.entries())
-3. [Object.keys()](#Object.keys())
-4. [Object.values()](#Object.values())
+1. [Object.assign(target, sources)](#objectassign)
+2. [Object.entries()](#objectentries)
+3. [Object.keys()](#objectkeys)
+4. [Object.values()](#objectvalues)
 
 #### Object.assign()
 将两个对象进行合并操作;
