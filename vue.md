@@ -5,6 +5,9 @@
 
 
 ### vue源码解析
+#### 虚拟DOM
+#### vue的diff算法
+
 
 ### vue-router
 #### 原理解析
@@ -46,3 +49,7 @@ pushState和replaceState两种方法的共同特点：当调用他们修改浏�
 - pushState通过stateObject可以添加任意类型的数据记录中，而hash只可添加短字符串
 - pushState可额外设置title属性供后续使用
 
+
+### 参考资料
+- [Vue技术内幕](http://hcysun.me/vue-design/art/)
+- [详解vue的diff算法](https://juejin.im/post/5affd01551882542c83301da)
