@@ -7,7 +7,7 @@
 * [Object常用方法](https://github.com/calamus0427/daily-FE/wiki/object)
 * [promise](https://github.com/calamus0427/daily-FE/wiki/Promise)
 ### [算法](https://github.com/calamus0427/daily-FE/wiki/algorithm)
-
+* [两数之和](https://github.com/calamus0427/daily-FE/wiki/algorithm#%E4%B8%A4%E6%95%B0%E4%B9%8B%E5%92%8C)
 ### [ES6](https://github.com/calamus0427/daily-FE/wiki/es6)
 * [解构赋值](https://github.com/calamus0427/daily-FE/wiki/es6#%E8%A7%A3%E6%9E%84%E8%B5%8B%E5%80%BC)
 * [Map 和 Set](https://github.com/calamus0427/daily-FE/wiki/es6#map-%E5%92%8C-set)
