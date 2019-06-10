@@ -9,6 +9,8 @@
 ### [算法](https://github.com/calamus0427/daily-FE/wiki/algorithm)
 
 ### [ES6](https://github.com/calamus0427/daily-FE/wiki/es6)
+* [解构赋值](https://github.com/calamus0427/daily-FE/wiki/es6#%E8%A7%A3%E6%9E%84%E8%B5%8B%E5%80%BC)
+* [Map 和 Set](https://github.com/calamus0427/daily-FE/wiki/es6#map-%E5%92%8C-set)
 ### [缓存](https://github.com/calamus0427/daily-FE/wiki/storage)
 ### [vue](https://github.com/calamus0427/daily-FE/wiki/vue)
 ### [移动端](https://github.com/calamus0427/daily-FE/wiki/mobile)
