@@ -84,41 +84,39 @@ var twoSum = function(arr, sum) {
 从给定的无序、不重复的数组 A 中，取出 N 个数，使其相加和 为 M
 ```javascript
 // 我的一个解法
-var sum = function(arr){
-    let result = arr.reduce(function(num,item,index){     
-        return num+item;
-    });
-    return result
-};
-var getCombination = function(arr, num) {  //  索引数组 操作数数量
-    var r=[];
-    (function f(t,a,n){
-        if (n == 0) return r.push(t);
-        for (var i=0,l=a.length; i<=l-n; i++) {
-            f(t.concat(a[i]), a.slice(i+1), n-1);
-        }
-    })([],arr,num);
-    return r.map(item =>{
-        return {
-            sum:sum(item),
-            list:item
-        }
-    });
-};
-var array = getCombination([1, 2, 3, 4, 4,1],3)
-
-var  getCombBySum = function(arr,target){
-    let result  = arr.filter( item =>{
-        return item.sum === target
-    }).map(item =>{
-        return item.list
-    })
-    return result
+var getCombinationBySum = function (arr,num,target){
+    var sum = function(arr){
+        let result = arr.reduce(function(num,item,index){     
+            return num+item;
+        });
+        return result
+    };
+    var getCombination = function(arr, num) {  //  索引数组 操作数数量
+        var r=[];
+        (function f(t,a,n){
+            if (n == 0) return r.push(t);
+            for (var i=0,l=a.length; i<=l-n; i++) {
+                f(t.concat(a[i]), a.slice(i+1), n-1);
+            }
+        })([],arr,num);
+        return r.map(item =>{
+            return {
+                sum:sum(item),
+                list:item
+            }
+        });
+    };
+    var  getCombBySum = function(arr,target){
+        let result  = arr.filter( item =>{
+            return item.sum === target
+        }).map(item =>{
+            return item.list
+        })
+        return result
+    }
+    return getCombBySum(getCombination(arr,num),target)
 }
-
-
-console.log('getCombination返回的值：', getCombBySum(array,6))
-
+console.log('getCombination返回的值：', getCombinationBySum([1, 2, 3, 4, 4,1],3,6))
 ```
 
 ```javascript
@@ -250,3 +248,41 @@ function getCombBySum(array,sum,tolerance,targetCount){
   // console.log(res2);
 ```
 
+# 找出字符串中出现最多次的字母
+### 正则匹配法
+```javascript
+var theMost = function (str){
+    var strArr = str.split('').sort()
+    .join('').match(/([\A-Za-z])\1*/g)
+    .sort((a,b)=>b.length-a.length)
+    .filter((item,index,arr)=>{
+        return item.length === arr[0].length
+    })
+    .map((item) =>{
+        return item[0]
+    })
+    .join(',')
+    return strArr
+}
+console.log(theMost('abbbbcdaaafgrdef'))
+```
+
+### es6方法
+```javascript
+var getSum = function(s){
+    let newSum = [...s].reduce((res, c) => {
+        res[c]?res[c]++:res[c]=1;
+        return res},{})
+    let arr = Object.entries(newSum).filter((item)=>{
+        return item[1] === Object.values(newSum)[0]
+    }).map(item =>{
+        return item[0]
+    }).join(',')
+
+    return arr
+         
+}
+
+console.log(getSum("abbbcsssssssafafff"))
+
+```

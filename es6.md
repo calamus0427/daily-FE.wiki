@@ -140,3 +140,6 @@ s.entries()  // 返回对象的所有[key, value]组成的一个遍历器
    ```javascript
     let array = Array.from(new Set([1,2,3,4,5]));
     ```
+
+
+# reduce
