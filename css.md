@@ -24,3 +24,138 @@ BFC全称是Block Formatting Context，即块格式化上下文。它是CSS2.1�
 1. 防止margin重叠（塌陷）
 2. 清除内部浮动
 3. 自适应多栏布局的
+
+
+### display
+
+#### display 属性
+- none 此元素不会被显示。
+- block 此元素将显示为块级元素，此元素前后会带有换行符。
+- contents  定义元素是否完全生成显示盒
+浏览器会将所有将 display 设置为 contents 的元素从可访问性树中移除。这会导致该元素及其后续元素不再被屏幕阅读技术访问。但内容保留。
+元素本身不产生任何边界框，而元素的子元素与伪元素仍然生成边界框，元素文字照常显示。为了同时照顾边界框与布局，处理这个元素时，要想象这个元素不在元素树型结构里，而只有内容留下。这包括元素在元文档中的子元素与伪元素，比如::before和::after这两个伪元素，如平常一样，前者仍然在元素子元素之前生成，后者在之后生成。
+
+
+- inline（默认值） 此元素会被显示为内联元素，元素前后没有换行符。
+- inline-block 行内块元素。
+  
+- inherit  规定应该从父元素继承 display 属性的值。
+- initial  
+- unset
+  
+- list-item 此元素会作为列表显示。
+- list-item block;
+- list-item inline;
+- list-item flow;
+- list-item flow-root;
+- list-item block flow;
+- list-item block flow-root;
+- flow list-item block;
+ 
+- run-in  此元素会根据上下文作为块级元素或内联元素显示。
+  
+像 table 和 ruby 这样的布局模型有着复杂的内部结构，因此它们的孩子和后面的元素可能具有多个角色。这一类关键字就是用来定义这些“内部”显示类型，并且只有在这些特定的布局模型中才有意义。
+
+- table 此元素会作为块级表格来显示（类似 <table>），表格前后带有换行符。
+- inline-table  此元素会作为内联表格来显示（类似 <table>），表格前后没有换行符。
+- table-row-group 此元素会作为一个或多个行的分组来显示（类似 <tbody>）。
+- table-header-group	此元素会作为一个或多个行的分组来显示（类似 <thead>）。
+- table-footer-group	此元素会作为一个或多个行的分组来显示（类似 <tfoot>）
+- table-row	此元素会作为一个表格行显示（类似 <tr>）。
+- table-column-group	此元素会作为一个或多个列的分组来显示（类似 <colgroup>）。
+- table-column	此元素会作为一个单元格列显示（类似 <col>）
+- table-cell	此元素会作为一个表格单元格显示（类似 <td> 和 <th>）
+- table-caption	此元素会作为一个表格标题显示（类似 <caption>）
+
+- ruby; 
+旁注标记.但是目前除了Firefox以外其它浏览器对它的支持都不太好。
+- ruby-base;
+- ruby-text;
+- ruby-base-container;
+- ruby-text-container;
+
+- flex 
+- inline-flex
+  
+- grid
+- inline-grid
+
+- flow;
+- flow-root;
+
+#### inline-block去除水平间隙
+1. 使用margin负值
+由于外部环境的不确定性，不同字体不同浏览器margin值不同以及最后一个元素多出的父margin值等问题，这个方法不适合大规模使用。
+```css
+.space a {
+    display: inline-block;
+    margin-right: -3px;
+}
+```
+
+2.  font-size:0
+这个方法，基本上可以解决大部分浏览器下inline-block元素之间的间距(IE7等浏览器有时候会有1像素的间距)。注意重置font-size
+```css
+.space {
+    font-size: 0;
+    -webkit-text-size-adjust:none;
+}
+.space a {
+    font-size: 12px;
+}
+```
+
+3.  使用letter-spacing 字符间距
+基本上所有浏览器都可以实现
+```css
+.space {
+    letter-spacing: -3px;
+}
+.space a {
+    letter-spacing: 0;
+}
+```
+
+4. 使用word-spacing 单词间距
+```css
+.space {
+    word-spacing: -6px;
+}
+.space a {
+    word-spacing: 0;
+}
+```
+
+5.  其他大神的方法
+```css
+//yui3
+.yui3-g {
+    letter-spacing: -0.31em; /* webkit */
+    *letter-spacing: normal; /* IE < 8 重置 */
+    word-spacing: -0.43em; /* IE < 8 && gecko */
+}
+
+.yui3-u {
+    display: inline-block;
+    zoom: 1; *display: inline; /* IE < 8: 伪造 inline-block */
+    letter-spacing: normal;
+    word-spacing: normal;
+    vertical-align: top;
+}
+```
+```css
+//demo示例
+li {
+    display:inline-block;
+    background: orange;
+    padding:10px;
+    word-spacing:0;
+    }
+ul {
+    width:100%;
+    display:table;  /* 兼容webkit*/
+    word-spacing:-1em;
+}
+
+.nav li { *display:inline;}
+```

@@ -269,6 +269,7 @@ console.log(theMost('abbbbcdaaafgrdef'))
 
 ### es6方法
 ```javascript
+//1
 var getSum = function(s){
     let newSum = [...s].reduce((res, c) => {
         res[c]?res[c]++:res[c]=1;
@@ -284,5 +285,13 @@ var getSum = function(s){
 }
 
 console.log(getSum("abbbcsssssssafafff"))
+//2
+var getFre = function(str){
+    var arr = str.split('').reduce(function(acc, elem){ acc[elem] = (acc[elem]||0)+1  ; return acc;}, {});
+    var result = Object.keys(arr).sort(function(a,b){ return arr[a] - arr[b]}).pop();
+    return result
+}
+
+console.log(getFre("adsafdsfdf"))
 
 ```

@@ -143,3 +143,6 @@ s.entries()  // 返回对象的所有[key, value]组成的一个遍历器
 
 
 # reduce
+
+
+
