@@ -295,3 +295,32 @@ var getFre = function(str){
 console.log(getFre("adsafdsfdf"))
 
 ```
+
+
+# 排序
+## 快排
+```js
+function quickSort(arr) {
+  if(arr.length<=1) {
+  	return arr;
+  }
+  var s = Math.floor(arr.length/2);
+ 
+  var temp = arr.splice(s,1);
+  
+  var left=[];
+  var right=[];
+  for(var i=0;i<arr.length;i++) {
+    if(arr[i]<temp) {
+      left.push(arr[i]);
+    }
+    if(arr[i]>=temp) {
+      right.push(arr[i]);
+    }
+  }
+  
+  return quickSort(left).concat(temp,quickSort(right));  
+  
+}
+
+```

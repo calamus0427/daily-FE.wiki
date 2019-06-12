@@ -6,3 +6,6 @@
 
 
 #### 闭包
+
+#### bind apply call
+
