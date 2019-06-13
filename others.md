@@ -78,3 +78,17 @@
 - 不利于SEO。目前比如百度、谷歌的爬虫对于SPA都是不认的，只是记录了一个页面，所以SEO很差。因为服务器端可能没有保存完整的html，而是前端通过js进行dom的拼接，那么爬虫无法爬取信息。 除非搜索引擎的seo可以增加对于JavaScript的爬取能力，这才能保证seo。
 
 # 防抖和节流
+```js
+function scrollFn(){
+    console.log(1)
+}
+function throttle(method,context){
+    clearTimeout(method.tId);
+    method.tId=setTimeout(function(){
+        method.call(context)
+    },300)
+}
+window.onscroll=function(){
+    throttle(scrollFn)
+}
+```
