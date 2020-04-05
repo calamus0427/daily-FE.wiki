@@ -89,6 +89,7 @@ Watcher.prototype = {
 #### vue的diff算法
 
 
+
 ### vue-router
 #### 原理解析
 前端路由是通过改变URL，在不重新请求页面的情况下，更新页面视图。
@@ -257,4 +258,5 @@ export class Watcher {
 ### 参考资料
 - [Vue技术内幕](http://hcysun.me/vue-design/art/)
 - [详解vue的diff算法](https://juejin.im/post/5affd01551882542c83301da)
+- [面试官：为什么 Vue 中不要用 index 作为 key？（diff 算法详解）](https://juejin.im/post/5e8694b75188257372503722)
 - [前端路由简介以及vue-router实现原理](https://juejin.im/post/5b10b46df265da6e2a08a724)
