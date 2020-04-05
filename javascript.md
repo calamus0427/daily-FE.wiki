@@ -1,6 +1,6 @@
 # javascript相关题目
 
-* [数据类型]()
+* [数据类型](https://github.com/calamus0427/daily-FE/wiki/javascript#%E6%95%B0%E6%8D%AE%E7%B1%BB%E5%9E%8B)
 * [柯里化与反柯里化](https://github.com/calamus0427/daily-FE/wiki/%E6%9F%AF%E9%87%8C%E5%8C%96%E4%B8%8E%E5%8F%8D%E6%9F%AF%E9%87%8C%E5%8C%96)
 * [Object常用方法](https://github.com/calamus0427/daily-FE/wiki/object)
 * [promise](https://github.com/calamus0427/daily-FE/wiki/Promise)
