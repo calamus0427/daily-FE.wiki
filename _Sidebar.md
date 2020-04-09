@@ -1,7 +1,9 @@
 ### [html](https://github.com/calamus0427/daily-FE/wiki/html)
 
 ### [css](https://github.com/calamus0427/daily-FE/wiki/css)
-* [BFC](https://github.com/calamus0427/daily-FE/wiki/css#bfc)
+* [盒模型](https://github.com/calamus0427/daily-FE/wiki/css#%E7%9B%92%E6%A8%A1%E5%9E%8B)
+* [BFC](https://github.com/calamus0427/daily-FE/wiki/css#BFC)
+* [display属性](https://github.com/calamus0427/daily-FE/wiki/css#display)
 ### [javascript](https://github.com/calamus0427/daily-FE/wiki/javascript)
 * [数据类型](https://github.com/calamus0427/daily-FE/wiki/javascript#%E6%95%B0%E6%8D%AE%E7%B1%BB%E5%9E%8B)
 * [柯里化与反柯里化](https://github.com/calamus0427/daily-FE/wiki/%E6%9F%AF%E9%87%8C%E5%8C%96%E4%B8%8E%E5%8F%8D%E6%9F%AF%E9%87%8C%E5%8C%96)

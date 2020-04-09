@@ -1,7 +1,23 @@
 # css相关题目
 
-### bfc
+### 盒模型
+可以认为每个html标签都是一个方块，然后这个方块又包着几个小方块，如同盒子一层层的包裹着，这就是所谓的盒模型。
+#### 分类
+盒模型分为IE盒模型和W3C标准盒模型。
+1. W3C 标准盒模型：
+属性width,height只包含内容content，不包含border和padding。
+2. IE 盒模型：
+属性width,height包含border和padding，指的是content+padding+border。
+
+#### 属性控制
+
+```css
+    box-sizing：content-box（标准盒模型）| border-box（IE盒模型）
+```
+
+### BFC 
 BFC全称是Block Formatting Context，即块格式化上下文。它是CSS2.1规范定义的，关于CSS渲染定位的一个概念。
+创建了BFC的元素规定了内部的块级盒如何布局，并且使该盒子在页面上形成一个隔离的独立容器，容器里面的子元素不会影响到外面的元素，反之亦然。
 
 #### BFC的生成
 1. 根元素或其他包含它的元素
