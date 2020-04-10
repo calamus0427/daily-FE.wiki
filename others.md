@@ -13,6 +13,7 @@
     - 划分内容到不同域名
     - 尽量减少 iframe 使用
     - 避免 404 错误
+    - 分屏加载
 - 服务器
     - 使用 CDN
     - 添加 Expires 或 Cache-Control 响应头
@@ -36,6 +37,7 @@
     - 移除重复脚本
     - 减少 DOM 操作
     - 使用高效的事件处理
+    - 动态import资源懒加载
 - 图片
     - 优化图片
     - 优化 CSS Sprite
@@ -45,7 +47,33 @@
     - 保持单个文件小于 25 KB
     - 打包内容为分段（multipart）文档
 - 合理利用浏览器缓存
+
+# 加快首屏渲染
+
+- 降低请求量：合并资源、减少http请求数、压缩、懒加载
+- 加快请求速度：预解析DNS、减少域名数、并行加载、CDN分发等
+- 增加缓存：HTTP协议缓存请求，离线缓存manifest、离线数据加载localStorage、PWA等
+```html
+<html manifest="URL">
+```
+- 渲染优化：首屏内容最小化、分屏加载、JS/CSS优化，加载顺序、服务端渲染、pepeline
   
+### DNS预解析实现：
+1. 用meta信息来告知浏览器, 当前页面要做DNS预解析:
+
+```html
+<meta http-equiv="x-dns-prefetch-control" content="on" />
+```
+
+2. 在页面header中使用link标签来强制对DNS预解析: 
+   
+```html
+<link rel="dns-prefetch" href="http://bdimg.share.baidu.com" />
+```
+
+注：dns-prefetch需慎用，多页面重复DNS预解析会增加重复DNS查询次数。
+Chrome和Firefox 3.5本身对DNS预解析做了相应优化设置，所以设置DNS预解析的不良影响之一就是可能会降低Google Chrome浏览器及火狐Firefox 3.5浏览器的用户体验。
+
 # 服务端渲染和客户端渲染
 - SPA（single page application） 单页面应用，是前后端分离时提出的一种解决方案。
 优点：页面之间切换快；减少了服务器压力；
