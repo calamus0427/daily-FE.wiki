@@ -85,10 +85,82 @@ Watcher.prototype = {
   默认为 undefined。
 
 ### vue源码解析
+
 #### 虚拟DOM
+virtual DOM是将真实的DOM的数据抽取出来，以对象的形式模拟树形结构，然后再通过特定的render方法将其渲染成真实的DOM节点。
+```javascript
+var Vnode = {
+    tag: 'div',
+    children: [
+        { tag: 'p', text: '123' }
+    ]
+};
+```
+
 #### vue的diff算法
+先根据真实DOM生成一颗virtual DOM，当virtual DOM某个节点的数据改变后会生成一个新的Vnode，然后Vnode和oldVnode作对比，发现有不一样的地方就直接修改在真实的DOM上，然后使oldVnode的值为Vnode。
+dom diff 则是通过JS层面的计算，返回一个patch对象，即补丁对象，在通过特定的操作解析patch对象，完成页面的重新渲染。
+document.CreateElement 和 document.CreateTextNode等方法创建真实DOM。
+diff的过程就是调用名为patch的函数，比较新旧节点，一边比较一边给真实的DOM打补丁。
+在采取diff算法比较新旧节点的时候，比较只会在同层级进行, 不会跨层级比较。
+复杂度O(n)
+vue并不是收集完所有的patch再一次性更新视图，而是在遍历diff的过程中patch直接更新视图。
 
+##### 优点
+这过程中都不需要操作真实DOM，只需要操作JavaScript对象，大大提升了性能。修改以后经过diff算法得出一些需要修改的最小单位，再将这些小单位的视图进行更新。这样做减少了很多不需要的DOM操作，大大提高了性能。
 
+##### 实现步骤
+1. 用JavaScript对象模拟DOM
+2. 把此虚拟DOM转成真实DOM并插入页面中
+3. 如果有事件发生修改了虚拟DOM
+4. 比较两棵虚拟DOM树的差异，得到差异对象
+5. 把差异对象应用到真正的DOM树上
+   
+##### 观察者订阅者模式
+![img](https://user-gold-cdn.xitu.io/2018/5/19/163777930be304eb?imageView2/0/w/1280/h/960/format/webp/ignore-error/1)
+Vue通过数据绑定来修改视图，当某个数据被修改的时候，set方法会让闭包中的Dep调用notify通知所有订阅者Watcher，Watcher通过get方法执行vm._update(vm._render(), hydrating)。
+
+##### patch方法
+1. 判断vnode和lodVnode是否相等
+2. 判断两节点是否值得比较，值得比较则执行patchVnode方法，不值得比较则直接替换
+```javascript
+function sameVnode (a, b) {
+  return (
+    a.key === b.key &&  // key值
+    a.tag === b.tag &&  // 标签名
+    a.isComment === b.isComment &&  // 是否为注释节点
+    // 是否都定义了data，data包含一些具体信息，例如onclick , style
+    isDef(a.data) === isDef(b.data) &&  
+    sameInputType(a, b) // 当标签是<input>的时候，type必须相同
+  )
+}
+```
+3. 如果两个节点都是一样的，那么就深入检查他们的子节点。如果两个节点不一样那就说明Vnode完全被改变了，就可以直接替换oldVnode。
+4. 执行更新操作
+   
+- patchNode
+  - 找到对应的真实dom，称为el
+  - 判断Vnode和oldVnode是否指向同一个对象，如果是，那么直接return
+  - 如果他们都有文本节点并且不相等，那么将el的文本节点设置为Vnode的文本节点。
+  - 如果oldVnode有子节点而Vnode没有，则删除el的子节点
+  - 如果oldVnode没有子节点而Vnode有，则将Vnode的子节点真实化之后添加到el
+  - 如果两者都有子节点，则执行<b>updateChildren</b>函数比较子节点，这一步很重要
+- updateChildren
+  新旧节点的两端不断循环比较
+  - 将Vnode的子节点Vch和oldVnode的子节点oldCh提取出来
+  - oldCh和vCh各有两个头尾的变量StartIdx和EndIdx，它们的2个变量相互比较，一共有4种比较方式。如果4种比较都没匹配，如果设置了key，就会用key进行比较，在比较的过程中，变量会往中间靠，一旦StartIdx>EndIdx表明oldCh和vCh至少有一个已经遍历完了，就会结束比较。。
+
+新版本更新：
+如果都没有key，新的节点会到旧的children队列里通过samenode对比剩下的节点看看是否可以有重用的节点。不是直接插入。
+
+##### 设置key的重要意义
+1. 比较子节点时：不设key，newCh和oldCh只会进行头尾两端的相互比较，设key后，除了头尾两端的比较外，还会从用key生成的对象oldKeyToIdx中查找匹配的节点，所以为节点设置key可以更高效的利用dom。
+2. 元素可复用。
+3. 不要用index做key
+替换操作时：仅仅是调换列表顺序，key值有不变的情况，会对node持续比较大量属性替换等重量级操作。
+删除节点时：本来只需要进行节点替换，但是由于key值未变会导致删除错误节点。
+4. 不要使用随机数当key
+随机数使得原本可以复用的节点无法复用，只能重新销毁再创造。
 
 ### vue-router
 #### 原理解析
